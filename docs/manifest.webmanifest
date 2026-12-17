@@ -1,0 +1,14 @@
+{
+  "name":"Kampüs Cebim",
+  "short_name":"Kampüs Cebim",
+  "lang":"tr",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#f1f4fa",
+  "theme_color":"#263990",
+  "icons":[
+    {"src":"ikon.svg","type":"image/svg+xml","sizes":"any"},
+    {"src":"192.png","type":"image/png","sizes":"192x192"},
+    {"src":"512.png","type":"image/png","sizes":"512x512"}
+  ]
+}

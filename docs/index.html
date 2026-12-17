@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263990">
+<title>Kampüs Cebim · Dönem bütçesi</title>
+<link rel="icon" href="ikon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="stil.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><img src="ikon.svg" width="44" height="44" alt="">Kampüs Cebim<a href="#temsil">Temsilci modu</a></header>
+<main>
+<h1>Dönem bütçem</h1>
+<p>Bursun dönem sonunda ne kadarını karşılayacak? Gelir ve giderlerini değiştirerek gör.</p>
+<a href="#sonuc" class="mobil">Sonuçlara geç ↓</a>
+<div class="duzen">
+<section id="form">
+<h2>Dönem ve varsayımlar</h2>
+<div id="genel" class="grid"></div>
+<p>Varsayılanlar Kasım 2026 TÜİK verisidir. Kendi tahmininle değiştir.</p>
+<p id="kaynak"></p>
+<h2>Gelirler</h2>
+<div id="gelir"></div>
+<div class="actions"><button id="ekle">+ Gelir ekle</button><label>KYK düzeyi<select id="derece"><option>lisans</option><option>ön lisans</option><option>yüksek lisans</option><option>doktora</option></select></label><button id="kyk">+ KYK ekle</button></div>
+<p><mark>2027 zammı açıklanmadı</mark> 4.000 TL, GSB’nin 18 Kasım 2026 duyurusundaki 2026 lisans tutarıdır. Duyuruya göre burs/kredi Ocak 2027’den itibaren zamlı ödenecek. Zam tahminini KYK satırında “Tek seferlik %” ile gir.</p>
+<h2>Giderler</h2>
+<div id="gider"></div>
+<div class="actions"><button id="harca">+ Gider ekle</button><button id="ornek">Örnek bütçeyi doldur</button></div>
+<p>Örnekler temsilîdir. Kira yenilemesinde TBK 344 kapsamındaki genel üst sınır için 12 aylık TÜFE ortalaması kullanılır. Yenileme ayının oranını kontrol et.</p>
+</section>
+<div>
+<section id="sonuc">
+<h2>Dönem özeti</h2>
+<p role="status" id="hata"></p>
+<div id="sonuclar">
+<div class="panel"><div id="donem"></div><strong id="bakiye"></strong><div id="bilgi"></div></div>
+<h3>Gelirin alım gücü</h3>
+<div id="grafik"></div>
+<p id="aciklama"></p>
+<h3>Ay ay bütçe</h3><div id="aylar"></div>
+<details id="oranlar"><summary>Karşılama oranları</summary><div id="oranTablo"></div></details>
+<div class="actions"><button class="ana" id="kopya">Özeti kopyala</button><button id="indir">Markdown indir</button><button id="yaz">Yazdır</button><button id="paylas">Bağlantıyı kopyala</button></div>
+<p>Bağlantı şehir ve kalem adlarını da içerir. Kişisel bilgi girme.</p>
+</div>
+</section>
+<section id="temsil">
+<h2>Temsilci modu</h2>
+<p>Bütçeni adlandırıp listeye ekle. Sonra değerleri değiştirip yeni bir senaryo ekleyebilirsin.</p>
+<label>Senaryo adı<input id="ad" maxlength="80" placeholder="Yurtta kalan"></label>
+<div class="actions"><button id="kaydet">Karşılaştırmaya ekle</button><button id="karsila">Tabloyu kopyala</button></div>
+<p id="adet" role="status"></p><div id="liste"></div></section>
+<section>
+<h2>Claude ile yorumla</h2>
+<p>İstemi kopyalayıp Claude’a yapıştır. Paylaşacağın verileri önce gözden geçir.</p>
+<label><input type="checkbox" id="talep"> Karşılaştırmayı ekle ve talep metni iste</label>
+<button id="claude">Claude'da aç</button>
+<label>JSON yanıtı<textarea rows="4" id="yanit"></textarea></label>
+<button id="incele">Yanıtı kontrol et</button><div id="yorum" role="status"></div>
+</section>
+</div></div>
+<footer><label><input type="checkbox" id="sakla"> Bu tarayıcıda sakla</label><button id="sil">Verilerimi sil</button></footer>
+</main>
+<div id="durum" role="status" hidden></div>
+<dialog><label>Metni seçip kopyala<textarea rows="10" id="yedek" readonly></textarea></label><button id="kapat">Kapat</button></dialog>
+<pre id="baski"></pre>
+</body></html>
