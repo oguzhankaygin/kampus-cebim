@@ -1,6 +1,7 @@
 import {yeni,kyk,kategoriler,ornek,kaynak} from './lib/veri.js'
 import {hesap} from './lib/hesap.js'
 import {kodla,coz} from './lib/paylas.js'
+import {giderOku,giderEkle} from './lib/aktar.js'
 import {istem,ayristir,dogrula} from './lib/claude.js'
 import {rapor,tl,yuzde,baslik,satir,tablo,oranBaslik,karsila,temiz} from './lib/rapor.js'
 
@@ -223,6 +224,18 @@ tikla('sil',()=>{
   karsilastir()
 })
 function yukle() {
+  if (location.hash.startsWith('#?gider=')) {
+    try {
+      const kalem=giderOku(location.hash)
+      const {guncellendi,...yeniS}=giderEkle(s,kalem)
+      s=yeniS
+      history.replaceState(null,'',location.pathname)
+      form()
+      sakla()
+      bildir(kalem.ad+(guncellendi?' güncellendi: ':' eklendi: ')+tl(kalem.tutar)+' / ay. Diğer kalemlerin korundu.')
+    } catch(e) { bildir(e.message) }
+    return
+  }
   if (!location.hash.startsWith('#?butce=')) return
   try {
     s=coz(location.hash.slice(8))

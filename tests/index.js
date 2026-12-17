@@ -6,6 +6,27 @@ import {hesap} from '../docs/lib/hesap.js'
 import {kodla,coz} from '../docs/lib/paylas.js'
 import {ayristir,dogrula,istem} from '../docs/lib/claude.js'
 import {rapor} from '../docs/lib/rapor.js'
+import {giderOku,giderEkle} from '../docs/lib/aktar.js'
+
+test('başka araçtan gider aktarma: ekle, aynı adı güncelle, geçersizi reddet',()=>{
+  const h='#?gider=1&'+new URLSearchParams({ad:'Öğrenci Mutfağı planı',tutar:'3214.6',kategori:'Gıda'})
+  const k=giderOku(h)
+  assert.deepEqual(k,{ad:'Öğrenci Mutfağı planı',tutar:3215,kategori:'Gıda',tip:'genel'})
+  const s={...yeni(),gider:ornek()}
+  const a=giderEkle(s,k)
+  assert.equal(a.gider.length,4)
+  assert.equal(a.guncellendi,false)
+  assert.equal(s.gider.length,3)
+  const b=giderEkle(a,{...k,tutar:2900})
+  assert.equal(b.gider.length,4)
+  assert.equal(b.guncellendi,true)
+  assert.equal(b.gider.at(-1).tutar,2900)
+  hesap(b)
+  assert.equal(giderOku('#?butce=abc'),null)
+  assert.equal(giderOku('#?gider=1&ad=X&tutar=5&kategori=Uydurma').kategori,'Diğer')
+  for (const kotu of ['#?gider=1&ad=&tutar=5','#?gider=1&ad=X&tutar=-1','#?gider=1&ad=X&tutar=abc','#?gider=1&ad=X&tutar=2000000'])
+    assert.throws(()=>giderOku(kotu),/geçersiz/)
+})
 
 test('sabit gelir, birikim, ilk açık ve eşit ek gelir',()=>{
   const s=yeni()
@@ -67,7 +88,7 @@ test('İzmir bütçesi → bağlantı → Markdown → istem → yanıt',()=>{
 })
 test('önbellek tüm dosyaları kapsar',()=>{
   const sw=readFileSync('docs/sw.js','utf8')
-  assert.match(sw,/kampus-cebim-v2/)
+  assert.match(sw,/kampus-cebim-v3/)
   for(const f of readdirSync('docs',{recursive:true})) if(!['lib','sw.js'].includes(f)) assert.ok(sw.includes("'./"+f+"'"),f)
 })
 test('100 KB kötü niyetli girdiler',()=>{
