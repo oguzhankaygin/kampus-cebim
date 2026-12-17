@@ -111,25 +111,32 @@ function grafik() {
     node.textContent=str
     return node
   }
-  const svg=sekil('svg',{viewBox:'0 0 500 230',role:'img','aria-label':aciklama+' Gider '+tl(son.gider)})
+  // viewBox genişliği kutu genişliğine eşit: 320 px telefonda yazılar küçülmeden 15 px kalır.
+  const W=Math.round(Math.min(560,Math.max(240,el('grafik').clientWidth||500)))
+  const dar=W<440, ust=dar?50:30, H=ust+200
+  const svg=sekil('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':aciklama+' Gider '+tl(son.gider)})
   const max=Math.max(1,...t.map(a=>Math.max(a.gelir,a.gider)))
-  const x=i=>t.length===1?280:92+390*i/(t.length-1)
-  const etiket=(x,y,str)=>svg.append(sekil('text',{x,y,fill:'currentColor','font-size':15},str))
+  const sol=56, sag=W-14
+  const x=i=>t.length===1?(sol+sag)/2:sol+(sag-sol)*i/(t.length-1)
+  const etiket=(x,y,str,ek={})=>svg.append(sekil('text',{x,y,fill:'currentColor','font-size':15,...ek},str))
   for(let i=0;i<=4;i++) {
-    const y=48+i*38
-    svg.append(sekil('path',{d:'M92 '+y+'H484',stroke:'var(--cizgi)'}))
+    const y=ust+18+i*38
+    svg.append(sekil('path',{d:'M'+sol+' '+y+'H'+sag,stroke:'var(--cizgi)'}))
     etiket(0,y+5,Math.round(max*(4-i)/4).toLocaleString('tr-TR',{notation:'compact'}))
   }
   const seriler=[['gelir','Gelir','vurgu','none'],['reel','Reel gelir','reel','9 5'],['gider','Gider','gider','3 4']]
   seriler.forEach(([key,ad,renk,desen],j)=>{
     const stil={stroke:'var(--'+renk+')','stroke-width':3,'stroke-dasharray':desen,fill:'none'}
-    svg.append(sekil('path',{...stil,d:'M'+(10+j*165)+' 14h36'}))
-    etiket(54+j*165,20,ad)
-    const points=t.map((a,i)=>[x(i),200-152*a[key]/max])
+    const lx=dar?(j%2)*(W/2):j*165, ly=dar?14+Math.floor(j/2)*24:14
+    svg.append(sekil('path',{...stil,d:'M'+(lx+2)+' '+ly+'h30'}))
+    etiket(lx+38,ly+6,ad)
+    const points=t.map((a,i)=>[x(i),ust+170-152*a[key]/max])
     svg.append(sekil('polyline',{...stil,points:points.join(' ')}))
     for(const [cx,cy] of points) svg.append(sekil('circle',{cx,cy,r:3,fill:stil.stroke}))
   })
-  t.forEach((a,i)=>etiket(x(i)-12,224,a.ay.slice(5)))
+  // Ay etiketleri en az 30 birim aralıkla: dar ekranda ara aylar atlanır, ilk ve son ay hep görünür.
+  const adim=t.length>1?Math.ceil(30/((sag-sol)/(t.length-1))):1
+  t.forEach((a,i)=>{ const sonI=t.length-1; if(i===sonI||(i%adim===0&&sonI-i>=adim)) etiket(x(i),H-6,a.ay.slice(5),{'text-anchor':i===0?'start':i===sonI?'end':'middle'}) })
   el('grafik').replaceChildren(svg)
 }
 function guncelle() {
@@ -240,3 +247,8 @@ karsilastir()
 yukle()
 window.addEventListener('hashchange',yukle)
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>bildir('Çevrimdışı kullanım etkinleştirilemedi.'))
+let sonGenislik=0
+window.addEventListener('resize',()=>{
+  const w=el('grafik').clientWidth
+  if(r&&Math.abs(w-sonGenislik)>20){ sonGenislik=w; grafik() }
+})

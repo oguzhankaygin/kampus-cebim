@@ -67,7 +67,7 @@ test('İzmir bütçesi → bağlantı → Markdown → istem → yanıt',()=>{
 })
 test('önbellek tüm dosyaları kapsar',()=>{
   const sw=readFileSync('docs/sw.js','utf8')
-  assert.match(sw,/kampus-cebim-v1/)
+  assert.match(sw,/kampus-cebim-v2/)
   for(const f of readdirSync('docs',{recursive:true})) if(!['lib','sw.js'].includes(f)) assert.ok(sw.includes("'./"+f+"'"),f)
 })
 test('100 KB kötü niyetli girdiler',()=>{

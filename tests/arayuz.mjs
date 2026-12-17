@@ -12,7 +12,7 @@ const get=id=>map.get(id)
 globalThis.document={createElement:()=>new Element(),createElementNS:()=>new Element(),getElementById:get}
 globalThis.Option=Element
 globalThis.setTimeout=()=>0
-globalThis.window={addEventListener(_,f){this.load=f}}
+globalThis.window={addEventListener(n,f){if(n==='hashchange')this.load=f;else this[n]=f}}
 globalThis.location={href:'https://example.org/',hash:''}
 globalThis.history={replaceState(){}}
 const data=new Map()
