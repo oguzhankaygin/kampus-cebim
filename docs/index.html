@@ -26,6 +26,21 @@
 <div id="gelir"></div>
 <div class="actions"><button id="ekle">+ Gelir ekle</button><label>KYK düzeyi<select id="derece"><option>lisans</option><option>ön lisans</option><option>yüksek lisans</option><option>doktora</option></select></label><button id="kyk">+ KYK ekle</button></div>
 <p><mark>2027 zammı açıklanmadı</mark> 4.000 TL, GSB’nin 18 Kasım 2026 duyurusundaki 2026 lisans tutarıdır. Duyuruya göre burs/kredi Ocak 2027’den itibaren zamlı ödenecek. Zam tahminini KYK satırında “Tek seferlik %” ile gir.</p>
+<details id="zamKontrol">
+<summary>KYK zam haberini kontrol et</summary>
+<p>Metin bu tarayıcıda incelenir ve saklanmaz. Etiketler haberin diline dayanır. Kaynağı ayrıca kontrol et.</p>
+<label>Haber veya duyuru metni<textarea id="haber" rows="5" autocomplete="off" spellcheck="false"></textarea></label>
+<button class="ana" id="zamIncele">Metni incele</button>
+<details>
+<summary>Claude ile karşılaştır</summary>
+<p>Düğme, haber metnini içeren istemi panoya kopyalar. Paylaşmak istersen istemi Claude’a yapıştır.</p>
+<button id="zamClaude">Claude'da aç</button>
+<label>Claude yanıtı (JSON)<textarea id="zamJson" rows="3" autocomplete="off" spellcheck="false"></textarea></label>
+<button id="zamDogrula">Yanıtı doğrula</button>
+</details>
+<p id="zamDurum" role="status"></p>
+<div id="zamSonuc"></div>
+</details>
 <h2>Giderler</h2>
 <div id="gider"></div>
 <div class="actions"><button id="harca">+ Gider ekle</button><button id="ornek">Örnek bütçeyi doldur</button></div>

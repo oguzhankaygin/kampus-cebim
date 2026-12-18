@@ -7,7 +7,7 @@ Yalnız şu şemada JSON döndür: {"ozet":string ≤600,"oneriler":[{"baslik":s
 <veri>${veri}</veri>`
 }
 const yazi = (s,n) => typeof s === 'string' ? s.trim().slice(0,n) : ''
-export function ayristir(metin) {
+export function* nesneler(metin) {
   // Her adayın dize durumu bağımsızdır. En fazla 200 başlangıç denenir.
   let bas = -1
   for (let n=0;n<200;n++) {
@@ -26,19 +26,25 @@ export function ayristir(metin) {
       if (c==='{') derinlik++
       if (c!=='}' || --derinlik) continue
       try {
-        const x=JSON.parse(metin.slice(bas,i+1))
-        const ozet=yazi(x.ozet,600)
-        if (!ozet) break
-        const liste=Array.isArray(x.oneriler) ? x.oneriler : x.oneriler == null ? [] : [null]
-        const oneriler=[]
-        for (const o of liste) {
-          const baslik=yazi(o?.baslik,80), aciklama=yazi(o?.aciklama,300)
-          if (baslik && aciklama) oneriler.push({baslik,aciklama})
-          if (oneriler.length===5) break
-        }
-        return {ozet,oneriler,talep_metni:yazi(x.talep_metni,1500),atlanan:liste.length-oneriler.length}
+        yield JSON.parse(metin.slice(bas,i+1))
+        break
       } catch { break }
     }
+  }
+}
+
+export function ayristir(metin) {
+  for (const x of nesneler(metin)) {
+    const ozet=yazi(x.ozet,600)
+    if (!ozet) continue
+    const liste=Array.isArray(x.oneriler) ? x.oneriler : x.oneriler == null ? [] : [null]
+    const oneriler=[]
+    for (const o of liste) {
+      const baslik=yazi(o?.baslik,80), aciklama=yazi(o?.aciklama,300)
+      if (baslik && aciklama) oneriler.push({baslik,aciklama})
+      if (oneriler.length===5) break
+    }
+    return {ozet,oneriler,talep_metni:yazi(x.talep_metni,1500),atlanan:liste.length-oneriler.length}
   }
   throw new Error('Özet içeren JSON yanıtını yapıştır.')
 }

@@ -1,6 +1,6 @@
-const cacheName='kampus-cebim-v4'
+const cacheName='kampus-cebim-v5'
 const assets=['./','./index.html','./app.js','./stil.css','./manifest.webmanifest','./ikon.svg','./192.png','./512.png',
-  './lib/veri.js','./lib/hesap.js','./lib/paylas.js','./lib/claude.js','./lib/rapor.js','./lib/aktar.js']
+  './lib/veri.js','./lib/hesap.js','./lib/paylas.js','./lib/claude.js','./lib/rapor.js','./lib/aktar.js','./lib/zam.js']
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(cacheName).then(cache=>cache.addAll(assets))
 ))

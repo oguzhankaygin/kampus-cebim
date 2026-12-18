@@ -38,3 +38,13 @@ get('yanit').value='Örnek {tarih gibi. {"ozet":"4.000 TL ve 999 TL"}'
 get('incele').onclick()
 assert.match(get('yorum').textContent,/999 TL doğrulanamadı/)
 assert.doesNotMatch(get('yorum').textContent,/4.000 TL doğrulanamadı/)
+get('haber').value='KYK bursuna yüzde 25 zam bekleniyor.'
+get('zamIncele').onclick()
+assert.match(get('zamDurum').textContent,/1 bulgu/)
+get('sakla').checked=true
+get('zamSonuc').children[0].children[0].children[1].children[6].children[0].onclick()
+assert.match(get('durum').textContent,/Ocak 2027'den itibaren %25/)
+assert.doesNotMatch(data.get('kampus-cebim'),/bekleniyor/)
+assert.equal(JSON.parse(data.get('kampus-cebim')).s.gelir[0].oran,25)
+get('sil').onclick()
+assert.equal(get('haber').value,'')

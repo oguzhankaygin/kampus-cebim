@@ -8,6 +8,7 @@ Burs, kredi, aile desteği ve iş gelirinin dönem boyunca alım gücünü, ayl�
 
 1. Başlangıcı (varsayılan Ocak 2027), süreyi (1–12 ay, varsayılan 6), istersen şehir etiketini, birikimi ve aylık enflasyonu gir.
 2. Hazır lisans satırını düzenle veya sil. Başka bir düzey için listeden seçip KYK ekle. Aile desteği ve iş için ayrı gelirler ekle.
+   - “KYK zam haberini kontrol et” bölümüne metni yapıştır. Kanıtı inceleyip istediğin artışı ilk aydan itibaren senaryo olarak uygula. “Resmî görünüyor” etiketi yalnızca metnin diline dayanır.
 3. Giderleri tek tek gir veya “Örnek bütçeyi doldur” ile temsilî kalemler ekle. Bu düğme mevcut giderleri korur. Örnekler piyasa verisi değildir.
    [Öğrenci Mutfağı](https://oguzhankaygin.github.io/ogrenci-mutfagi/)’ndaki **Aylık bütçeme ekle** bağlantısı planın aylık kişi başı maliyetini “Gıda”, [Öğrenci Ev Rehberi](https://oguzhankaygin.github.io/ogrenci-ev-rehberi/)’nin Gerçek maliyet sonucundaki **Bütçeme ekle** bağlantısı seçilen evin kişi başı kira/aidat/fatura/komisyon payını “Barınma”, ulaşımını “Ulaşım” gideri olarak ekler (bağlantı başına en çok 5 kalem). Kayıtlı bütçe korunur; aynı adlı kalem varsa yalnızca tutarı güncellenir.
 4. Artış ayını dönem içinden seç. Tek seferlik zam seçilen ayın başından itibaren geçerli olur. Aylık artışlar ikinci ayda başlar. Genel enflasyona bağlı giderler aylık varsayımı izler.
@@ -28,6 +29,8 @@ Reel gelir, o ayın nominal gelirinin (1 + aylık enflasyon / 100) üzeri geçen
 - [GSB/KYGM ödeme haberi, 18 Kasım 2026](https://kygm.gsb.gov.tr/HaberDetaylari/1/305583/ilk-kez-burs-kredi-alacak-ogrencilerin-odemeleri-basladi.aspx). 2026 yılı tutarları: lisans 4.000 TL, yüksek lisans 8.000 TL, doktora 12.000 TL. Ön lisans için lisans tutarı kullanılır. Duyuruya göre burs/kredi Ocak 2027’den itibaren zamlı ödenecek; zam oranı açıklanana kadar KYK satırında **Tek seferlik %** ile kendi tahminini gir.
 
 ## Gizlilik
+
+Haber ve yanıt tarayıcı belleğinde işlenir, bütçeye yalnızca uyguladığın senaryo kaydedilir. “Claude'da aç” haberli istemi panoya kopyalar. Metin ancak kendin yapıştırıp gönderirsen Claude ile paylaşılır.
 
 “Bu tarayıcıda sakla” seçilirse geçerli bütçe ve karşılaştırmalar localStorage içinde saklanır. Onayı kaldırmak yerel kaydı siler. “Verilerimi sil” formu ve karşılaştırmaları da sıfırlar. Çevrimdışı önbellek uygulama dosyalarını tutar.
 

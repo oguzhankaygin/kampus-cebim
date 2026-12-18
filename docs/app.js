@@ -1,4 +1,5 @@
 import {yeni,kyk,kategoriler,ornek,kaynak} from './lib/veri.js'
+import {zamCikar,senaryo,zamIstem,zamYanit} from './lib/zam.js'
 import {hesap} from './lib/hesap.js'
 import {kodla,coz} from './lib/paylas.js'
 import {giderleriOku,giderEkle} from './lib/aktar.js'
@@ -92,8 +93,9 @@ function ciz(id,b,rows) {
   div.tabIndex=0
   for (const [i,row] of [b,...rows].entries()) {
     const tr=yap('tr')
-    for (const v of row) {
+    for (const [j,v] of row.entries()) {
       const td=yap(i?'td':'th')
+      if(id==='zamSonuc') td.setAttribute('data-baslik',b[j])
       td.append(v)
       tr.append(td)
     }
@@ -216,7 +218,8 @@ el('sakla').onchange=sakla
 tikla('sil',()=>{
   el('sakla').checked=el('talep').checked=false
   sakla()
-  for(const id of ['yanit','yedek','ad']) el(id).value=''
+  for(const id of ['yanit','yedek','ad','haber']) el(id).value=''
+  el('haber').oninput()
   history.replaceState(null,'',location.pathname)
   s=yeni()
   liste=[]
@@ -268,4 +271,48 @@ let sonGenislik=0
 window.addEventListener('resize',()=>{
   const w=el('grafik').clientWidth
   if(r&&Math.abs(w-sonGenislik)>20){ sonGenislik=w; grafik() }
+})
+
+function uygula(b) {
+  try {
+    const {uyari,...butce}=senaryo(s,b)
+    const k=butce.gelir.find((k,i)=>k!==s.gelir[i])
+    s=butce
+    form()
+    const ay=new Date(k.zam+'-01T00:00:00').toLocaleDateString('tr-TR',{month:'long',year:'numeric'})
+    bildir(`KYK satırına ${ay}'den itibaren %${k.oran.toLocaleString('tr-TR')} tek seferlik artış uygulandı. Bu bir senaryodur. ${uyari}`)
+  } catch(e) { bildir(e.message) }
+}
+function zamTablo(claude) {
+  const {bulgular}=zamCikar(el('haber').value)
+  if(claude) bulgular.push(...claude.bulgular)
+  const mesaj=bulgular.length?bulgular.length+' bulgu bulundu.':'KYK ile ilgili tutar veya zam oranı bulunamadı. Burs ya da kredi bilgisini içeren bölümü de ekle.'
+  yaz('zamDurum',mesaj+(claude?' Claude yanıtında atlanan öğe sayısı '+claude.atlanan+'.':''))
+  if(!bulgular.length) return el('zamSonuc').replaceChildren()
+  const para=n=>n==null?'—':tl(n)
+  ciz('zamSonuc',['Düzey','Eski','Yeni','Oran','Durum','Kanıt',''],bulgular.map(b=>{
+    const durum=yap('div'), kesin=b.durum==='resmi'
+    durum.append(yap('mark',kesin?'Resmî görünüyor':'Kesinleşmedi (tahmin/hesaplama)'))
+    if(!kesin) durum.append(yap('div','Haber bir hesaplama/tahmin içeriyor; resmî duyuruyu bekle.'))
+    const dugme=yap('button','Senaryo olarak uygula')
+    dugme.onclick=()=>uygula(b)
+    return [b.duzey??'Belirtilmedi',para(b.eski),para(b.yeni),yuzde(b.oran),durum,(b.kaynak?'Claude · ':'')+b.kanit,dugme]
+  }))
+}
+el('haber').oninput=()=>{
+  el('zamJson').value=''
+  yaz('zamDurum','')
+  el('zamSonuc').replaceChildren()
+}
+function zamIslem(id,fn) {
+  tikla(id,()=>{
+    try { fn(el('haber').value) }
+    catch(e) { yaz('zamDurum',e.message) }
+  })
+}
+zamIslem('zamIncele',()=>zamTablo())
+zamIslem('zamDogrula',metin=>zamTablo(zamYanit(metin,el('zamJson').value)))
+zamIslem('zamClaude',metin=>{
+  kopyala(zamIstem(metin))
+  window.open('https://claude.ai/new','_blank','noopener,noreferrer')
 })

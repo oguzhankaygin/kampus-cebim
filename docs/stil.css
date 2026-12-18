@@ -35,3 +35,15 @@ svg{width:100%;display:block}
 dialog{width:min(520px,95%);margin:auto;color:inherit}
 @media(max-width:900px){.duzen{display:block} .mobil{display:inline-block!important;margin-bottom:16px}}
 @media print{body>*{display:none!important}#baski{display:block!important;white-space:pre-wrap;font:10pt/1.5 monospace;color:black}body{background:white}}
+#zamKontrol{border-block:1px solid var(--cizgi)}
+#zamKontrol summary{padding:10px 0;min-height:44px}
+#zamKontrol button{min-height:44px;max-width:100%}
+#zamKontrol textarea{resize:vertical;font-weight:400}
+#zamSonuc table{display:block;white-space:normal}
+#zamSonuc tr:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#zamSonuc tr:not(:first-child){display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--cizgi)}
+#zamSonuc td{padding:0;border:0;text-align:left}
+#zamSonuc td:nth-child(n+5){grid-column:1/-1}
+#zamSonuc td::before{display:block;content:attr(data-baslik);font-weight:650}
+#zamSonuc mark{display:inline-block;margin:4px 0}
+#zamSonuc mark:only-child{background:var(--reel);color:var(--kart)}
