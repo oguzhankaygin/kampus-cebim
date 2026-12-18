@@ -9,7 +9,7 @@ Burs, kredi, aile desteği ve iş gelirinin dönem boyunca alım gücünü, ayl�
 1. Başlangıcı (varsayılan Ocak 2027), süreyi (1–12 ay, varsayılan 6), istersen şehir etiketini, birikimi ve aylık enflasyonu gir.
 2. Hazır lisans satırını düzenle veya sil. Başka bir düzey için listeden seçip KYK ekle. Aile desteği ve iş için ayrı gelirler ekle.
 3. Giderleri tek tek gir veya “Örnek bütçeyi doldur” ile temsilî kalemler ekle. Bu düğme mevcut giderleri korur. Örnekler piyasa verisi değildir.
-   [Öğrenci Mutfağı](https://oguzhankaygin.github.io/ogrenci-mutfagi/)’ndaki **Aylık bütçeme ekle** bağlantısı planın aylık kişi başı maliyetini “Gıda” gideri olarak ekler. Kayıtlı bütçe korunur; aynı adlı kalem varsa yalnızca tutarı güncellenir.
+   [Öğrenci Mutfağı](https://oguzhankaygin.github.io/ogrenci-mutfagi/)’ndaki **Aylık bütçeme ekle** bağlantısı planın aylık kişi başı maliyetini “Gıda”, [Öğrenci Ev Rehberi](https://oguzhankaygin.github.io/ogrenci-ev-rehberi/)’nin Gerçek maliyet sonucundaki **Bütçeme ekle** bağlantısı seçilen evin kişi başı kira/aidat/fatura/komisyon payını “Barınma”, ulaşımını “Ulaşım” gideri olarak ekler (bağlantı başına en çok 5 kalem). Kayıtlı bütçe korunur; aynı adlı kalem varsa yalnızca tutarı güncellenir.
 4. Artış ayını dönem içinden seç. Tek seferlik zam seçilen ayın başından itibaren geçerli olur. Aylık artışlar ikinci ayda başlar. Genel enflasyona bağlı giderler aylık varsayımı izler.
 5. Grafiği, ay ay tabloyu ve kalemlerin karşılama oranlarını incele. Özeti Markdown olarak kopyala, indir veya yazdır.
 6. Temsilci modunda mevcut bütçeyi adlandırıp karşılaştırmaya ekle. Bütçeyi değiştirip toplam dört anlık görüntü oluşturabilirsin. Aynı dönem ve benzer gider kapsamı kullan. Eksik kalemler karşılaştırmayı yanıltabilir.
